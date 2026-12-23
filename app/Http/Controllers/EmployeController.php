@@ -13,7 +13,8 @@ class EmployeController extends Controller
 {
     public function index(Request $request)
     {
-        $employes = Employe::with('poste.departement')
+        $employes = Employe::with('poste.departement.societe')
+            ->deSociete($request->societe)
             ->when($request->q, fn ($r, $q) => $r->where(fn ($s) => $s->where('matricule', 'like', "%{$q}%")
                 ->orWhere('nom', 'like', "%{$q}%")->orWhere('prenom', 'like', "%{$q}%")))
             ->when($request->statut,
@@ -78,7 +79,7 @@ class EmployeController extends Controller
     {
         return view('employes.form', [
             'employe' => $employe,
-            'postes' => Poste::with('departement')->orderBy('intitule')->get(),
+            'postes' => Poste::with('departement.societe')->orderBy('intitule')->get(),
         ]);
     }
 

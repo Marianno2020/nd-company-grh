@@ -30,7 +30,7 @@ class PresenceController extends Controller
         return view('presences.index', [
             'date' => $date,
             'calcul' => $this->calcul(),
-            'employes' => Employe::where('statut', 'actif')->where('date_embauche', '<=', $date)->orderBy('matricule')->get(),
+            'employes' => Employe::deSociete($request->societe)->where('statut', 'actif')->where('date_embauche', '<=', $date)->orderBy('matricule')->get(),
             'presences' => Presence::where('date', $date)->get()->keyBy('employe_id'),
         ]);
     }
@@ -116,7 +116,7 @@ class PresenceController extends Controller
         $presences = Presence::whereBetween('date', [$debut->toDateString(), $fin])->get()->groupBy('employe_id');
         $lignes = [];
 
-        foreach (Employe::where('statut', '!=', 'archive')->orderBy('matricule')->get() as $e) {
+        foreach (Employe::deSociete($request->societe)->where('statut', '!=', 'archive')->orderBy('matricule')->get() as $e) {
             $jours = $presences->get($e->id, collect())->keyBy(fn ($p) => substr($p->date, 0, 10));
             $t = ['present' => 0, 'aj' => 0, 'ai' => 0, 'retards' => 0, 'minutes' => 0, 'travail' => 0, 'sup' => 0];
             $depuis = max($debut->toDateString(), $e->date_embauche->toDateString());

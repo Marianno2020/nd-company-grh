@@ -11,6 +11,11 @@ class Employe extends Model
 
     protected $casts = ['date_naissance' => 'date', 'date_embauche' => 'date'];
 
+    public function scopeDeSociete($requete, $id)
+    {
+        return $requete->when($id, fn ($r) => $r->whereHas('poste.departement', fn ($d) => $d->where('societe_id', $id)));
+    }
+
     public function poste() { return $this->belongsTo(Poste::class); }
 
     public function documents() { return $this->hasMany(DocumentEmploye::class)->latest(); }

@@ -9,7 +9,7 @@
         <select name="departement_id" class="form-select" aria-label="Département" required>
             <option value="">Choisir un département</option>
             @foreach ($departements as $d)
-                <option value="{{ $d->id }}" @selected(old('departement_id', $edition?->departement_id) == $d->id)>{{ $d->nom }}</option>
+                <option value="{{ $d->id }}" @selected(old('departement_id', $edition?->departement_id) == $d->id)>{{ $d->societe->nom }} : {{ $d->nom }}</option>
             @endforeach
         </select>
     </div>
@@ -21,7 +21,7 @@
     <div class="col-md">
         <select name="departement" class="form-select" aria-label="Filtrer par département">
             <option value="">Tous les départements</option>
-            @foreach ($departements as $d) <option value="{{ $d->id }}" @selected(request('departement') == $d->id)>{{ $d->nom }}</option> @endforeach
+            @foreach ($departements as $d) <option value="{{ $d->id }}" @selected(request('departement') == $d->id)>{{ $d->societe->nom }} : {{ $d->nom }}</option> @endforeach
         </select>
     </div>
     <div class="col-md-auto"><button class="btn btn-outline-primary">Filtrer</button></div>
@@ -31,7 +31,7 @@
         <thead><tr><th>Poste</th><th>Département</th><th>Actions</th></tr></thead>
         <tbody>
         @forelse ($postes as $p)
-            <tr><td>{{ $p->intitule }}</td><td>{{ $p->departement->nom }}</td><td>
+            <tr><td>{{ $p->intitule }}</td><td>{{ $p->departement->societe->nom }} : {{ $p->departement->nom }}</td><td>
                 @can('employes.gerer')
                     <a class="btn btn-sm btn-outline-primary" href="{{ route('postes.index', ['edit' => $p->id]) }}">Modifier</a>
                     <form method="POST" action="{{ route('postes.destroy', $p) }}" class="d-inline" onsubmit="return confirm('Supprimer ce poste ?')">

@@ -11,9 +11,10 @@ class DepartementController extends Controller
 {
     public function index(Request $request)
     {
-        $departements = Departement::with('responsable', 'postes')
+        $departements = Departement::with('societe', 'responsable', 'postes')
+            ->when($request->societe, fn ($r, $s) => $r->where('societe_id', $s))
             ->when($request->q, fn ($r, $q) => $r->where('nom', 'like', "%{$q}%"))
-            ->orderBy('nom')->get();
+            ->orderBy('societe_id')->orderBy('nom')->get();
 
         return view('departements.index', [
             'departements' => $departements,
@@ -49,7 +50,8 @@ class DepartementController extends Controller
     private function valider(Request $request, ?Departement $departement = null): array
     {
         return $request->validate([
-            'nom' => ['required', 'max:100', Rule::unique('departements')->ignore($departement)],
+            'nom' => ['required', 'max:100', Rule::unique('departements')->where('societe_id', $request->societe_id)->ignore($departement)],
+            'societe_id' => ['required', 'exists:societes,id'],
             'responsable_id' => ['nullable', 'exists:users,id'],
         ]);
     }

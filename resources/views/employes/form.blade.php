@@ -20,7 +20,7 @@
         <label class="form-label" for="poste_id">Poste *</label>
         <select id="poste_id" name="poste_id" class="form-select">
             <option value="">Choisir</option>
-            @foreach ($postes as $p) <option value="{{ $p->id }}" @selected(old('poste_id', $employe->poste_id) == $p->id)>{{ $p->departement->nom }} : {{ $p->intitule }}</option> @endforeach
+            @foreach ($postes as $p) <option value="{{ $p->id }}" @selected(old('poste_id', $employe->poste_id) == $p->id)>{{ $p->departement->societe->nom }} / {{ $p->departement->nom }} : {{ $p->intitule }}</option> @endforeach
         </select>
     </div>
     @foreach (['type_contrat' => ['Type de contrat *', ['CDI', 'CDD', 'Essai', 'Stage']], 'statut' => ['Statut *', ['actif', 'suspendu', 'archive']]] as $nom => [$libelle, $choix])

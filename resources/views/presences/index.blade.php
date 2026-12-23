@@ -3,6 +3,7 @@
 @section('contenu')
 <form class="d-flex flex-wrap gap-2 mb-3">
     <input type="date" name="date" value="{{ $date }}" class="form-control w-auto" aria-label="Date">
+    @include('partials.societe')
     <button class="btn btn-outline-primary">Afficher</button>
     <a class="btn btn-outline-secondary" href="{{ route('presences.rapport') }}">Rapport mensuel</a>
 </form>

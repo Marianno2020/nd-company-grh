@@ -12,6 +12,7 @@
                 'Téléphone' => $employe->telephone,
                 'E-mail' => $employe->email,
                 'Contact d’urgence' => $employe->contact_urgence,
+                'Société' => $employe->poste->departement->societe->nom,
                 'Département' => $employe->poste->departement->nom,
                 'Poste' => $employe->poste->intitule,
                 'Embauche' => $employe->date_embauche->format('d/m/Y'),

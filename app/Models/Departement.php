@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Departement extends Model
 {
-    protected $fillable = ['nom', 'responsable_id'];
+    protected $fillable = ['societe_id', 'nom', 'responsable_id'];
+
+    public function societe() { return $this->belongsTo(Societe::class); }
 
     public function responsable() { return $this->belongsTo(User::class, 'responsable_id'); }
 
