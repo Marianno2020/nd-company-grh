@@ -37,6 +37,9 @@ class PosteController extends Controller
 
     public function destroy(Poste $poste)
     {
+        if (\App\Models\Employe::where('poste_id', $poste->id)->exists()) {
+            return back()->withErrors('Des employés occupent ce poste.');
+        }
         $poste->delete();
 
         return back()->with('succes', 'Poste supprimé.');
