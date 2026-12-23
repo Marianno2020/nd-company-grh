@@ -61,5 +61,6 @@ Route::middleware(['auth', CompteActif::class])->group(function () {
         Route::post('/employes/{employe}/compte', [CongeController::class, 'creerCompte'])->name('employes.compte');
         Route::get('/utilisateurs', [UtilisateurController::class, 'index'])->name('utilisateurs.index');
         Route::put('/utilisateurs/{user}', [UtilisateurController::class, 'update'])->name('utilisateurs.update');
+        Route::post('/utilisateurs/{user}/mot-de-passe', [UtilisateurController::class, 'reinitialiser'])->name('utilisateurs.motdepasse');
     });
 });

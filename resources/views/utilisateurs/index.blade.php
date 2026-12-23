@@ -26,6 +26,9 @@
                                 </select>
                                 <button class="btn btn-primary">Enregistrer</button>
                             </form>
+                            <form method="POST" action="{{ route('utilisateurs.motdepasse', $u) }}" class="mt-2" onsubmit="return confirm('Réinitialiser le mot de passe de ce compte ?')">
+                                @csrf <button class="btn btn-sm btn-outline-danger">Réinitialiser le mot de passe</button>
+                            </form>
                         @endif
                     </td>
                 </tr>
