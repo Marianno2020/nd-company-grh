@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CongeController;
 use App\Http\Controllers\DepartementController;
 use App\Http\Controllers\EmployeController;
+use App\Http\Controllers\MotDePasseController;
 use App\Http\Controllers\PosteController;
 use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\UtilisateurController;
@@ -19,6 +20,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', CompteActif::class])->group(function () {
     Route::view('/tableau-de-bord', 'dashboard')->name('dashboard');
+    Route::get('/mon-mot-de-passe', [MotDePasseController::class, 'edit'])->name('motdepasse.edit');
+    Route::put('/mon-mot-de-passe', [MotDePasseController::class, 'update'])->name('motdepasse.update');
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
 
     Route::middleware('can:employes.voir')->group(function () {

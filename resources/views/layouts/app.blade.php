@@ -44,6 +44,7 @@
     <header class="d-flex align-items-center gap-3 bg-white border-bottom px-3 py-2">
         <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="Menu"><i class="bi bi-list"></i></button>
         <span class="ms-auto"><i class="bi bi-person-circle me-2"></i>{{ auth()->user()->name }}</span>
+        <a class="btn btn-sm btn-link" href="{{ route('motdepasse.edit') }}">Mot de passe</a>
         <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-sm btn-outline-primary">Se déconnecter</button></form>
     </header>
     <main class="p-3 p-md-4">
