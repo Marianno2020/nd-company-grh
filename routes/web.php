@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CongeController;
 use App\Http\Controllers\DepartementController;
 use App\Http\Controllers\EmployeController;
 use App\Http\Controllers\PosteController;
@@ -48,7 +49,16 @@ Route::middleware(['auth', CompteActif::class])->group(function () {
         Route::resource('postes', PosteController::class)->only('store', 'update', 'destroy');
     });
 
+    Route::middleware('can:conges.demander')->group(function () {
+        Route::get('/conges', [CongeController::class, 'index'])->name('conges.index');
+        Route::post('/conges', [CongeController::class, 'store'])->name('conges.store');
+        Route::post('/conges/{demande}/annuler', [CongeController::class, 'annuler'])->name('conges.annuler');
+    });
+    Route::get('/conges-a-valider', [CongeController::class, 'validation'])->name('conges.validation');
+    Route::post('/conges/{demande}/decision', [CongeController::class, 'decider'])->name('conges.decider');
+
     Route::middleware('can:utilisateurs.gerer')->group(function () {
+        Route::post('/employes/{employe}/compte', [CongeController::class, 'creerCompte'])->name('employes.compte');
         Route::get('/utilisateurs', [UtilisateurController::class, 'index'])->name('utilisateurs.index');
         Route::put('/utilisateurs/{user}', [UtilisateurController::class, 'update'])->name('utilisateurs.update');
     });

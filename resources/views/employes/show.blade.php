@@ -25,6 +25,9 @@
         @foreach ($fiche as $libelle => $valeur) <dt class="col-sm-3">{{ $libelle }}</dt><dd class="col-sm-9">{{ $valeur ?: '-' }}</dd> @endforeach
     </dl>
 </div>
+@can('utilisateurs.gerer')
+<form method="POST" action="{{ route('employes.compte', $employe) }}" class="mb-3">@csrf <button class="btn btn-outline-primary">Créer le compte de connexion</button></form>
+@endcan
 @can('employes.gerer')
 <div class="bg-white border rounded p-3">
     <h2 class="h5">Documents administratifs</h2>

@@ -23,6 +23,8 @@
                 ['dashboard', 'Tableau de bord', 'house', null],
                 ['employes.index', 'Employés', 'person-badge', 'employes.voir'],
                 ['presences.index', 'Présences', 'clock', 'employes.voir'],
+                ['conges.index', 'Mes congés', 'airplane', 'conges.demander'],
+                ['conges.validation', 'Valider les congés', 'check2-square', ['conges.valider_equipe', 'conges.valider_rh']],
                 ['departements.index', 'Départements', 'diagram-3', 'employes.voir'],
                 ['postes.index', 'Postes', 'briefcase', 'employes.voir'],
                 ['utilisateurs.index', 'Utilisateurs', 'people', 'utilisateurs.gerer'],
@@ -30,8 +32,8 @@
         @endphp
         <nav class="nav flex-column gap-1">
             @foreach ($liens as [$route, $libelle, $icone, $droit])
-                @if (! $droit || auth()->user()->can($droit))
-                    <a class="nav-link @if (request()->routeIs(str_replace('.index', '.*', $route))) active @endif" href="{{ route($route) }}">
+                @if (! $droit || auth()->user()->canAny((array) $droit))
+                    <a class="nav-link @if (request()->routeIs($route === 'conges.index' ? $route : str_replace('.index', '.*', $route))) active @endif" href="{{ route($route) }}">
                         <i class="bi bi-{{ $icone }} me-2"></i>{{ $libelle }}</a>
                 @endif
             @endforeach
