@@ -1,0 +1,16 @@
+ND Company , societe filiale :
+PNJ (Poissonnerie Nomenjanahary)
+ND Trans
+ND Vedette
+ND Glace
+
+fitahiantsoa@ndcompany-mada.com
+
+Compte ADM001  
+Mot de passe : 1-NN?{DSs*e<
+
+Compte EMP001 
+Mot de passe : $uYY4&bdZUA~
+
+
+Il reste à faire l’export PDF du rapport et l’historique détaillé par employé

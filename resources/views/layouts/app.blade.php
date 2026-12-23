@@ -21,6 +21,8 @@
         @php
             $liens = [
                 ['dashboard', 'Tableau de bord', 'house', null],
+                ['employes.index', 'Employés', 'person-badge', 'employes.voir'],
+                ['presences.index', 'Présences', 'clock', 'employes.voir'],
                 ['departements.index', 'Départements', 'diagram-3', 'employes.voir'],
                 ['postes.index', 'Postes', 'briefcase', 'employes.voir'],
                 ['utilisateurs.index', 'Utilisateurs', 'people', 'utilisateurs.gerer'],
@@ -29,7 +31,7 @@
         <nav class="nav flex-column gap-1">
             @foreach ($liens as [$route, $libelle, $icone, $droit])
                 @if (! $droit || auth()->user()->can($droit))
-                    <a class="nav-link @if (request()->routeIs($route)) active @endif" href="{{ route($route) }}">
+                    <a class="nav-link @if (request()->routeIs(str_replace('.index', '.*', $route))) active @endif" href="{{ route($route) }}">
                         <i class="bi bi-{{ $icone }} me-2"></i>{{ $libelle }}</a>
                 @endif
             @endforeach
