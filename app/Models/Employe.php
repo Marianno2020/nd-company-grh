@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Employe extends Model
 {
     protected $fillable = ['matricule', 'nom', 'prenom', 'date_naissance', 'lieu_naissance', 'adresse', 'telephone',
-        'email', 'contact_urgence', 'poste_id', 'date_embauche', 'type_contrat', 'salaire_base', 'statut', 'photo'];
+        'email', 'contact_urgence', 'poste_id', 'date_embauche', 'type_contrat', 'salaire_base', 'statut', 'photo', 'categorie', 'type_stage'];
 
     protected $casts = ['date_naissance' => 'date', 'date_embauche' => 'date'];
 

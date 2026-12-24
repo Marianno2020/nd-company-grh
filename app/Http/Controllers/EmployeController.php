@@ -100,6 +100,8 @@ class EmployeController extends Controller
             'type_contrat' => ['required', 'in:CDI,CDD,Essai,Stage'],
             'salaire_base' => ['required', 'integer', 'min:0'],
             'statut' => ['required', 'in:actif,suspendu,archive'],
+            'categorie' => ['required', 'in:salarie,stagiaire,apprenti'],
+            'type_stage' => ['nullable', 'required_if:categorie,stagiaire', 'in:academique,professionnel,pre_embauche'],
             'photo' => ['nullable', 'image', 'max:2048'],
         ]);
 

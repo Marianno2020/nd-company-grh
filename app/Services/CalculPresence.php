@@ -34,7 +34,7 @@ class CalculPresence
                 $travail += max(0, $d - $a);
                 $sessions++;
                 if ($s === 'apres_midi' && $ouvre) {
-                    $sup += max(0, $d - max($a, $this->minutes($this->h[$s][1])));
+                    $sup += max(0, $d - max($a, $this->minutes($this->h['debut_sup'])));
                 }
             } elseif ($a !== null || $d !== null) {
                 $incomplet = true;
@@ -44,6 +44,8 @@ class CalculPresence
         if (! $ouvre) {
             $sup = $travail;
         }
+
+        $sup = intdiv($sup + 30, 60) * 60; // à partir de 30 min : 1 h
 
         $statut = match (true) {
             $incomplet => 'À compléter',

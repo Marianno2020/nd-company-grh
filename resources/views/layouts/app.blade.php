@@ -25,6 +25,8 @@
                 ['presences.index', 'Présences', 'clock', 'employes.voir'],
                 ['conges.index', 'Mes congés', 'airplane', 'conges.demander'],
                 ['conges.validation', 'Valider les congés', 'check2-square', ['conges.valider_equipe', 'conges.valider_rh']],
+                ['paie.index', 'Paie', 'cash-stack', 'paie.voir'],
+                ['contrats.index', 'Contrats', 'file-earmark-text', 'employes.voir'],
                 ['departements.index', 'Départements', 'diagram-3', 'employes.voir'],
                 ['postes.index', 'Postes', 'briefcase', 'employes.voir'],
                 ['utilisateurs.index', 'Utilisateurs', 'people', 'utilisateurs.gerer'],

@@ -31,6 +31,14 @@
             </select>
         </div>
     @endforeach
+    @foreach (['categorie' => ['Catégorie *', ['salarie' => 'Salarié', 'stagiaire' => 'Stagiaire', 'apprenti' => 'Apprenti']], 'type_stage' => ['Type de stage (stagiaire)', ['' => 'Aucun', 'academique' => 'Académique', 'professionnel' => 'Professionnel', 'pre_embauche' => 'Pré-embauche']]] as $nom => [$libelle, $choix])
+        <div class="col-md-4">
+            <label class="form-label" for="{{ $nom }}">{{ $libelle }}</label>
+            <select id="{{ $nom }}" name="{{ $nom }}" class="form-select">
+                @foreach ($choix as $v => $l) <option value="{{ $v }}" @selected(old($nom, $employe->$nom) === $v)>{{ $l }}</option> @endforeach
+            </select>
+        </div>
+    @endforeach
     <div class="col-md-4">
         <label class="form-label" for="photo">Photo d’identité (2 Mo max)</label>
         <input id="photo" name="photo" type="file" accept="image/*" class="form-control">

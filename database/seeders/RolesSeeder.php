@@ -25,7 +25,7 @@ class RolesSeeder extends Seeder
         $roles = [
             'admin' => ['Administrateur', array_keys($permissions)],
             'directeur' => ['Directeur général', ['employes.voir', 'paie.voir', 'rapports.voir', 'conges.demander']],
-            'rh' => ['Responsable RH', ['employes.voir', 'employes.gerer', 'conges.valider_rh', 'rapports.voir', 'conges.demander']],
+            'rh' => ['Responsable RH', ['employes.voir', 'employes.gerer', 'paie.voir', 'paie.gerer', 'conges.valider_rh', 'rapports.voir', 'conges.demander']],
             'comptable' => ['Comptable', ['paie.voir', 'paie.gerer', 'conges.demander']],
             'chef' => ['Chef de département', ['conges.valider_equipe', 'conges.demander']],
             'employe' => ['Employé', ['conges.demander']],

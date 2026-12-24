@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CongeController;
+use App\Http\Controllers\ContratController;
 use App\Http\Controllers\DepartementController;
 use App\Http\Controllers\EmployeController;
 use App\Http\Controllers\MotDePasseController;
+use App\Http\Controllers\PaieController;
 use App\Http\Controllers\PosteController;
 use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\UtilisateurController;
@@ -22,6 +24,19 @@ Route::middleware(['auth', CompteActif::class])->group(function () {
     Route::view('/tableau-de-bord', 'dashboard')->name('dashboard');
     Route::get('/mon-mot-de-passe', [MotDePasseController::class, 'edit'])->name('motdepasse.edit');
     Route::put('/mon-mot-de-passe', [MotDePasseController::class, 'update'])->name('motdepasse.update');
+    Route::middleware('can:paie.voir')->group(function () {
+        Route::get('/paie', [PaieController::class, 'index'])->name('paie.index');
+        Route::get('/paie/{bulletin}', [PaieController::class, 'show'])->name('paie.bulletin');
+    });
+    Route::post('/paie', [PaieController::class, 'generer'])->middleware('can:paie.gerer')->name('paie.generer');
+
+    Route::get('/contrats', [ContratController::class, 'index'])->middleware('can:employes.voir')->name('contrats.index');
+    Route::middleware('can:employes.gerer')->group(function () {
+        Route::resource('contrats', ContratController::class)->only('create', 'store', 'edit', 'update');
+        Route::post('/contrats/{contrat}/archiver', [ContratController::class, 'archiver'])->name('contrats.archiver');
+        Route::get('/contrats/{contrat}/fichier', [ContratController::class, 'fichier'])->name('contrats.fichier');
+    });
+
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
 
     Route::middleware('can:employes.voir')->group(function () {
