@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CongeController;
 use App\Http\Controllers\ContratController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartementController;
 use App\Http\Controllers\EmployeController;
 use App\Http\Controllers\MotDePasseController;
@@ -21,7 +22,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', CompteActif::class])->group(function () {
-    Route::view('/tableau-de-bord', 'dashboard')->name('dashboard');
+    Route::get('/tableau-de-bord', DashboardController::class)->name('dashboard');
     Route::get('/mon-mot-de-passe', [MotDePasseController::class, 'edit'])->name('motdepasse.edit');
     Route::put('/mon-mot-de-passe', [MotDePasseController::class, 'update'])->name('motdepasse.update');
     Route::middleware('can:paie.voir')->group(function () {

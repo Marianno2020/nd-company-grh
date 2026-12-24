@@ -11,6 +11,16 @@ class Employe extends Model
 
     protected $casts = ['date_naissance' => 'date', 'date_embauche' => 'date'];
 
+    // La date de départ est enregistrée au moment de l'archivage
+    protected static function booted(): void
+    {
+        static::saving(function (Employe $e) {
+            if ($e->isDirty('statut')) {
+                $e->date_depart = $e->statut === 'archive' ? now('Indian/Antananarivo')->toDateString() : null;
+            }
+        });
+    }
+
     public function scopeDeSociete($requete, $id)
     {
         return $requete->when($id, fn ($r) => $r->whereHas('poste.departement', fn ($d) => $d->where('societe_id', $id)));
