@@ -106,7 +106,7 @@ class PresenceController extends Controller
         }, "presences-{$mois}.csv");
     }
 
-    private function donnees(Request $request): array
+    public function donnees(Request $request): array
     {
         $request->validate(['mois' => ['nullable', 'date_format:Y-m']]);
         $mois = $request->mois ?: substr($this->aujourdhui(), 0, 7);

@@ -9,6 +9,7 @@ use App\Http\Controllers\EmployeController;
 use App\Http\Controllers\MotDePasseController;
 use App\Http\Controllers\PaieController;
 use App\Http\Controllers\PosteController;
+use App\Http\Controllers\RapportController;
 use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\UtilisateurController;
 use App\Http\Middleware\CompteActif;
@@ -38,6 +39,7 @@ Route::middleware(['auth', CompteActif::class])->group(function () {
         Route::get('/contrats/{contrat}/fichier', [ContratController::class, 'fichier'])->name('contrats.fichier');
     });
 
+    Route::get('/rapports', [RapportController::class, 'index'])->middleware('can:rapports.voir')->name('rapports.index');
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
 
     Route::middleware('can:employes.voir')->group(function () {

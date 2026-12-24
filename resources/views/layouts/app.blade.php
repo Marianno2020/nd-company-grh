@@ -12,6 +12,7 @@
         @media (min-width: 992px) { .menu { width: 15rem; min-height: 100vh; } }
         .menu a { color: #fff; border-radius: .4rem; }
         .menu a.active, .menu a:hover { background: #0a6fb0; color: #fff; }
+        @media print { .menu, header, .d-print-none { display: none !important; } body { background: #fff; display: block !important; } .table-responsive { overflow: visible !important; } @page { size: A4 landscape; margin: 10mm; } }
     </style>
 </head>
 <body class="d-lg-flex">
@@ -27,6 +28,7 @@
                 ['conges.validation', 'Valider les congés', 'check2-square', ['conges.valider_equipe', 'conges.valider_rh']],
                 ['paie.index', 'Paie', 'cash-stack', 'paie.voir'],
                 ['contrats.index', 'Contrats', 'file-earmark-text', 'employes.voir'],
+                ['rapports.index', 'Rapports', 'bar-chart', 'rapports.voir'],
                 ['departements.index', 'Départements', 'diagram-3', 'employes.voir'],
                 ['postes.index', 'Postes', 'briefcase', 'employes.voir'],
                 ['utilisateurs.index', 'Utilisateurs', 'people', 'utilisateurs.gerer'],
