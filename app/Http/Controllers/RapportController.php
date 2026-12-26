@@ -16,7 +16,7 @@ class RapportController extends Controller
     private const TYPES = [
         'personnel' => 'Liste du personnel', 'presences' => 'Présences du mois', 'absences' => 'Absences',
         'conges' => 'Congés', 'remunerations' => 'Rémunérations du mois', 'embauches' => 'Recrutements (embauches)',
-        'departs' => 'Départs', 'statistiques' => 'Statistiques par société',
+        'departs' => 'Départs', 'formations' => 'Formations', 'statistiques' => 'Statistiques par société',
     ];
 
     public function index(Request $request)
@@ -112,6 +112,16 @@ class RapportController extends Controller
                 return [['Matricule', 'Nom', 'Société', 'Brut', 'CNaPS', 'Santé', 'IRSA', 'Avances', 'Net', 'Charges patronales'],
                     $bulletins->map(fn ($b) => [$b->employe->matricule, $nom($b->employe), $societe($b->employe),
                         ...array_map(fn ($k) => $b->details[$k], ['brut', 'cnaps', 'sante', 'irsa', 'avances', 'net', 'patronal'])])->values()->all()];
+
+            case 'formations':
+                $parts = \App\Models\Participation::with('employe.poste.departement.societe', 'session.formation')
+                    ->whereIn('employe_id', $employes->pluck('id'))
+                    ->whereHas('session', fn ($s) => $s->where('date_debut', '<=', $au)->where('date_fin', '>=', $du))->get();
+
+                return [['Matricule', 'Nom', 'Société', 'Formation', 'Début', 'Présent', 'Note', 'Certificat'], $parts->map(fn ($p) => [
+                    $p->employe->matricule, $nom($p->employe), $societe($p->employe), $p->session->formation->titre,
+                    $date($p->session->date_debut), $p->present ? 'Oui' : 'Non', $p->note, $p->certificat,
+                ])->all()];
 
             default:
                 return [['Société', 'Effectif', 'Salariés', 'Stagiaires', 'Apprentis', 'CDI', 'CDD'],

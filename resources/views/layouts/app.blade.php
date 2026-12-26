@@ -29,6 +29,8 @@
                 ['paie.index', 'Paie', 'cash-stack', 'paie.voir'],
                 ['contrats.index', 'Contrats', 'file-earmark-text', 'employes.voir'],
                 ['rapports.index', 'Rapports', 'bar-chart', 'rapports.voir'],
+                ['offres.index', 'Recrutement', 'person-plus', 'employes.voir'],
+                ['formations.index', 'Formations', 'mortarboard', 'employes.voir'],
                 ['departements.index', 'Départements', 'diagram-3', 'employes.voir'],
                 ['postes.index', 'Postes', 'briefcase', 'employes.voir'],
                 ['utilisateurs.index', 'Utilisateurs', 'people', 'utilisateurs.gerer'],

@@ -7,15 +7,18 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartementController;
 use App\Http\Controllers\EmployeController;
 use App\Http\Controllers\MotDePasseController;
+use App\Http\Controllers\FormationController;
 use App\Http\Controllers\PaieController;
 use App\Http\Controllers\PosteController;
 use App\Http\Controllers\RapportController;
+use App\Http\Controllers\RecrutementController;
 use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\UtilisateurController;
 use App\Http\Middleware\CompteActif;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/connexion');
+Route::get('/offres-emploi', [RecrutementController::class, 'publiques'])->name('offres.publiques');
 
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [LoginController::class, 'create'])->name('login');
@@ -40,6 +43,30 @@ Route::middleware(['auth', CompteActif::class])->group(function () {
     });
 
     Route::get('/rapports', [RapportController::class, 'index'])->middleware('can:rapports.voir')->name('rapports.index');
+    Route::middleware('can:employes.gerer')->group(function () {
+        Route::post('/recrutement', [RecrutementController::class, 'store'])->name('offres.store');
+        Route::post('/recrutement/{offre}/publier', [RecrutementController::class, 'publier'])->name('offres.publier');
+        Route::post('/recrutement/{offre}/candidats', [RecrutementController::class, 'ajouterCandidat'])->name('candidats.store');
+        Route::put('/candidats/{candidat}', [RecrutementController::class, 'evaluer'])->name('candidats.evaluer');
+        Route::get('/candidats/{candidat}/cv', [RecrutementController::class, 'cv'])->name('candidats.cv');
+    });
+    Route::middleware('can:employes.voir')->group(function () {
+        Route::get('/recrutement', [RecrutementController::class, 'index'])->name('offres.index');
+        Route::get('/recrutement/{offre}', [RecrutementController::class, 'show'])->name('offres.show');
+    });
+
+    Route::middleware('can:employes.gerer')->group(function () {
+        Route::post('/formations', [FormationController::class, 'store'])->name('formations.store');
+        Route::post('/formations/{formation}/sessions', [FormationController::class, 'planifier'])->name('formations.planifier');
+        Route::post('/sessions/{session}/inscriptions', [FormationController::class, 'inscrire'])->name('formations.inscrire');
+        Route::put('/participations/{participation}', [FormationController::class, 'suivre'])->name('participations.suivre');
+        Route::delete('/participations/{participation}', [FormationController::class, 'desinscrire'])->name('participations.desinscrire');
+    });
+    Route::middleware('can:employes.voir')->group(function () {
+        Route::get('/formations', [FormationController::class, 'index'])->name('formations.index');
+        Route::get('/sessions/{session}', [FormationController::class, 'show'])->name('formations.session');
+    });
+
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
 
     Route::middleware('can:employes.voir')->group(function () {

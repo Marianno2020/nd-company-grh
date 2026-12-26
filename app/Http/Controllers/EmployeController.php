@@ -25,7 +25,13 @@ class EmployeController extends Controller
         return view('employes.index', compact('employes'));
     }
 
-    public function create() { return $this->formulaire(new Employe); }
+    public function create(Request $request)
+    {
+        $c = $request->candidat ? \App\Models\Candidat::where('statut', 'retenu')->findOrFail($request->candidat) : null;
+
+        return $this->formulaire(new Employe($c ? ['nom' => $c->nom, 'prenom' => $c->prenom, 'email' => $c->email,
+            'telephone' => $c->telephone, 'poste_id' => $c->offre->poste_id] : []));
+    }
 
     public function edit(Employe $employe) { return $this->formulaire($employe); }
 
@@ -34,6 +40,14 @@ class EmployeController extends Controller
     public function store(Request $request)
     {
         $employe = Employe::create($this->valider($request));
+
+        // Recrutement : le candidat devient employé et son CV rejoint le dossier
+        if ($request->candidat_id && $c = \App\Models\Candidat::where('statut', 'retenu')->find($request->candidat_id)) {
+            $c->update(['statut' => 'embauche']);
+            if ($c->cv) {
+                $employe->documents()->create(['nom' => 'CV', 'chemin' => $c->cv]);
+            }
+        }
 
         return redirect()->route('employes.show', $employe)->with('succes', 'Employé enregistré.');
     }

@@ -8,7 +8,7 @@
         @endforeach
     </select>
     @include('partials.societe')
-    @if (in_array($type, ['absences', 'conges', 'embauches', 'departs']))
+    @if (in_array($type, ['absences', 'conges', 'embauches', 'departs', 'formations']))
         <input type="date" name="du" value="{{ $du }}" class="form-control w-auto" aria-label="Du">
         <input type="date" name="au" value="{{ $au }}" class="form-control w-auto" aria-label="Au">
     @elseif (in_array($type, ['presences', 'remunerations']))

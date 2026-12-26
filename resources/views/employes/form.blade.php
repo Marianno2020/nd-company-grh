@@ -4,6 +4,7 @@
 <form method="POST" enctype="multipart/form-data" class="row g-3 bg-white border rounded p-3"
       action="{{ $employe->exists ? route('employes.update', $employe) : route('employes.store') }}">
     @csrf @if ($employe->exists) @method('PUT') @endif
+    <input type="hidden" name="candidat_id" value="{{ old('candidat_id', request('candidat')) }}">
     @foreach ([
         ['matricule', 'Matricule *', 'text'], ['nom', 'Nom *', 'text'], ['prenom', 'Prénom', 'text'],
         ['date_naissance', 'Date de naissance *', 'date'], ['lieu_naissance', 'Lieu de naissance *', 'text'], ['adresse', 'Adresse *', 'text'],
