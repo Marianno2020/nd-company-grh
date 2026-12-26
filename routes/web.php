@@ -7,11 +7,13 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartementController;
 use App\Http\Controllers\EmployeController;
 use App\Http\Controllers\MotDePasseController;
+use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\FormationController;
 use App\Http\Controllers\PaieController;
 use App\Http\Controllers\PosteController;
 use App\Http\Controllers\RapportController;
 use App\Http\Controllers\RecrutementController;
+use App\Http\Controllers\SanctionController;
 use App\Http\Controllers\PresenceController;
 use App\Http\Controllers\UtilisateurController;
 use App\Http\Middleware\CompteActif;
@@ -65,6 +67,14 @@ Route::middleware(['auth', CompteActif::class])->group(function () {
     Route::middleware('can:employes.voir')->group(function () {
         Route::get('/formations', [FormationController::class, 'index'])->name('formations.index');
         Route::get('/sessions/{session}', [FormationController::class, 'show'])->name('formations.session');
+    });
+
+    Route::get('/evaluations', [EvaluationController::class, 'index'])->name('evaluations.index');
+    Route::post('/evaluations', [EvaluationController::class, 'store'])->name('evaluations.store');
+    Route::middleware('can:employes.gerer')->group(function () {
+        Route::get('/sanctions', [SanctionController::class, 'index'])->name('sanctions.index');
+        Route::post('/sanctions', [SanctionController::class, 'store'])->name('sanctions.store');
+        Route::get('/sanctions/{sanction}/justificatif', [SanctionController::class, 'justificatif'])->name('sanctions.justificatif');
     });
 
     Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');

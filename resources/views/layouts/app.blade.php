@@ -31,6 +31,8 @@
                 ['rapports.index', 'Rapports', 'bar-chart', 'rapports.voir'],
                 ['offres.index', 'Recrutement', 'person-plus', 'employes.voir'],
                 ['formations.index', 'Formations', 'mortarboard', 'employes.voir'],
+                ['evaluations.index', 'Évaluations', 'star', ['employes.voir', 'conges.valider_equipe']],
+                ['sanctions.index', 'Sanctions', 'shield-exclamation', 'employes.gerer'],
                 ['departements.index', 'Départements', 'diagram-3', 'employes.voir'],
                 ['postes.index', 'Postes', 'briefcase', 'employes.voir'],
                 ['utilisateurs.index', 'Utilisateurs', 'people', 'utilisateurs.gerer'],
