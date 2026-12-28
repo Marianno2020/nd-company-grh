@@ -21,6 +21,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/connexion');
 Route::get('/offres-emploi', [RecrutementController::class, 'publiques'])->name('offres.publiques');
+Route::get('/offres-emploi/{offre}/postuler', [RecrutementController::class, 'postuler'])->name('offres.postuler');
+Route::post('/offres-emploi/{offre}/postuler', [RecrutementController::class, 'recevoir'])->middleware('throttle:5,10')->name('offres.postuler.envoyer');
 
 Route::middleware('guest')->group(function () {
     Route::get('/connexion', [LoginController::class, 'create'])->name('login');

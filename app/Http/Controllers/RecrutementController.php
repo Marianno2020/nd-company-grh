@@ -46,6 +46,48 @@ class RecrutementController extends Controller
             ->where('publiee', true)->where('date_limite', '>=', now('Indian/Antananarivo')->toDateString())->get()]);
     }
 
+    public function postuler(Offre $offre)
+    {
+        $this->verifierOuverte($offre);
+
+        return view('recrutement.postuler', compact('offre'));
+    }
+
+    public function recevoir(Request $request, Offre $offre)
+    {
+        $this->verifierOuverte($offre);
+        $data = $request->validate([
+            'nom' => ['required', 'string', 'max:100'],
+            'prenom' => ['nullable', 'string', 'max:100'],
+            'telephone' => ['required', 'string', 'max:30', 'regex:/^[0-9+ .\-]{8,}$/'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'cv' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:2048'],
+            'accord' => ['accepted'],
+        ], [
+            'required' => 'Le champ :attribute est obligatoire.',
+            'telephone.regex' => 'Numéro de téléphone invalide.',
+            'email' => 'Adresse e-mail invalide.',
+            'cv.mimes' => 'Le CV doit être un fichier PDF ou Word.',
+            'cv.max' => 'Le CV ne doit pas dépasser 2 Mo.',
+            'cv.uploaded' => 'Envoi impossible : vérifiez que le CV ne dépasse pas 2 Mo.',
+            'accord.accepted' => 'Veuillez accepter l’utilisation de vos informations.',
+        ]);
+
+        // Ni robot (champ piège rempli), ni doublon sur la même offre
+        if (! $request->filled('site_web') && ! $offre->candidats()->where('telephone', $data['telephone'])->exists()) {
+            unset($data['accord']);
+            $data['cv'] = $request->file('cv')->store('cv', 'local');
+            $offre->candidats()->create($data + ['commentaire' => 'Candidature en ligne']);
+        }
+
+        return back()->with('succes', 'Merci, votre candidature a bien été reçue.');
+    }
+
+    private function verifierOuverte(Offre $offre): void
+    {
+        abort_unless($offre->publiee && $offre->date_limite->toDateString() >= now('Indian/Antananarivo')->toDateString(), 404);
+    }
+
     public function ajouterCandidat(Request $request, Offre $offre)
     {
         $data = $request->validate([

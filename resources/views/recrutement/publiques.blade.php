@@ -41,6 +41,7 @@
                         <i class="bi bi-briefcase me-1"></i>{{ $o->poste->intitule }}<br>
                         <i class="bi bi-calendar-event me-1"></i>Candidatures jusqu’au {{ $o->date_limite->format('d/m/Y') }}
                     </p>
+                    <a class="btn btn-primary btn-sm mb-3" href="{{ route('offres.postuler', $o) }}">Postuler</a>
                     <details><summary>Voir le détail</summary><p class="mt-2 mb-0" style="white-space: pre-line">{{ $o->description }}</p></details>
                 </div></article>
             </div>
