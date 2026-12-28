@@ -3,16 +3,7 @@
 @section('contenu')
 <p style="white-space: pre-line">{{ $offre->description }}</p>
 @can('employes.gerer')
-<form method="POST" enctype="multipart/form-data" action="{{ route('candidats.store', $offre) }}" class="row g-2 bg-white border rounded p-3 mb-3">
-    @csrf
-    <div class="col-md-3"><input name="nom" class="form-control" placeholder="Nom" required></div>
-    <div class="col-md-3"><input name="prenom" class="form-control" placeholder="Prénom"></div>
-    <div class="col-md-3"><input name="telephone" class="form-control" placeholder="Téléphone" required></div>
-    <div class="col-md-3"><input name="email" type="email" class="form-control" placeholder="E-mail"></div>
-    <div class="col-md-9"><input name="cv" type="file" class="form-control" aria-label="CV (PDF ou Word, 2 Mo max)"></div>
-    <div class="col-md-3"><button class="btn btn-primary w-100">Ajouter le candidat</button></div>
-</form>
-@foreach ($offre->candidats as $c)
+@forelse ($offre->candidats as $c)
     <div class="bg-white border rounded p-3 mb-2">
         <strong>{{ $c->nom }} {{ $c->prenom }}</strong> · {{ $c->telephone }} · <span class="badge text-bg-secondary">{{ $c::STATUTS[$c->statut] }}</span>
         @if ($c->cv) <a href="{{ route('candidats.cv', $c) }}" class="ms-2">CV</a> @endif
@@ -28,6 +19,7 @@
         </form>
         @endif
     </div>
-@endforeach
+@empty <p class="text-secondary">Aucune candidature reçue pour le moment.</p>
+@endforelse
 @endcan
 @endsection
