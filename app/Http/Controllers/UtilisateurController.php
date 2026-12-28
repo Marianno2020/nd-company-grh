@@ -13,7 +13,7 @@ class UtilisateurController extends Controller
     public function index()
     {
         return view('utilisateurs.index', [
-            'utilisateurs' => User::orderBy('matricule')->paginate(15),
+            'utilisateurs' => User::orderBy('matricule')->paginate(10),
             'roles' => DB::table('roles')->orderBy('id')->get(),
         ]);
     }

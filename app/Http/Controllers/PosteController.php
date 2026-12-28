@@ -15,7 +15,7 @@ class PosteController extends Controller
             'postes' => Poste::with('departement')
                 ->when($request->q, fn ($r, $q) => $r->where('intitule', 'like', "%{$q}%"))
                 ->when($request->departement, fn ($r, $d) => $r->where('departement_id', $d))
-                ->orderBy('intitule')->paginate(15)->withQueryString(),
+                ->orderBy('intitule')->paginate(10)->withQueryString(),
             'departements' => Departement::orderBy('nom')->get(),
             'edition' => $request->edit ? Poste::find($request->edit) : null,
         ]);

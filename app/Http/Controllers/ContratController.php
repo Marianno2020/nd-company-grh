@@ -16,7 +16,7 @@ class ContratController extends Controller
             ->when($request->societe, fn ($r, $s) => $r->whereHas('employe', fn ($e) => $e->deSociete($s)))
             ->when($request->filtre === 'alerte', fn ($r) => $r->alerte(),
                 fn ($r) => $r->where('archive', $request->filtre === 'archive'))
-            ->orderByRaw('date_fin is null')->orderBy('date_fin')->paginate(15)->withQueryString();
+            ->orderByRaw('date_fin is null')->orderBy('date_fin')->paginate(10)->withQueryString();
 
         return view('contrats.index', compact('contrats'));
     }

@@ -20,7 +20,7 @@ class SanctionController extends Controller
             'sanctions' => Sanction::with('employe')
                 ->whereHas('employe', fn ($e) => $e->where('matricule', '!=', (string) $request->user()->matricule))
                 ->when($request->employe, fn ($r, $id) => $r->where('employe_id', $id))
-                ->orderByDesc('date_fait')->paginate(15)->withQueryString(),
+                ->orderByDesc('date_fait')->paginate(10)->withQueryString(),
         ]);
     }
 

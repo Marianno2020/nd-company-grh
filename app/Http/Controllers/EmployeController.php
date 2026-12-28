@@ -20,7 +20,7 @@ class EmployeController extends Controller
             ->when($request->statut,
                 fn ($r, $s) => $r->where('statut', $s),
                 fn ($r) => $r->where('statut', '!=', 'archive'))
-            ->orderBy('matricule')->paginate(15)->withQueryString();
+            ->orderBy('matricule')->paginate(10)->withQueryString();
 
         return view('employes.index', compact('employes'));
     }
