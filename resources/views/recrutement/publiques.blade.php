@@ -33,7 +33,7 @@
     </div>
     <div class="row g-3">
         @foreach ($offres as $o)
-            <div class="col-md-6 carte-offre" data-societe="{{ $o->poste->departement->societe->nom }}">
+            <div class="col-md-6 carte-offre" data-societe="{{ $o->poste->departement->societe->nom }}" data-texte="{{ $o->description }}">
                 <article class="card offre h-100"><div class="card-body p-4">
                     <span class="badge societe mb-2">{{ $o->poste->departement->societe->nom }}</span>
                     <h2 class="h5 fw-bold">{{ $o->titre }}</h2>
@@ -42,20 +42,42 @@
                         <i class="bi bi-calendar-event me-1"></i>Candidatures jusqu’au {{ $o->date_limite->format('d/m/Y') }}
                     </p>
                     <a class="btn btn-primary btn-sm mb-3" href="{{ route('offres.postuler', $o) }}">Postuler</a>
-                    <details><summary>Voir le détail</summary><p class="mt-2 mb-0" style="white-space: pre-line">{{ $o->description }}</p></details>
+                    <button type="button" class="btn btn-outline-primary btn-sm mb-3" data-bs-toggle="modal" data-bs-target="#offre-{{ $o->id }}">Voir le détail</button>
                 </div></article>
             </div>
         @endforeach
     </div>
     <p id="vide" class="text-center text-secondary mt-4" @if ($offres->isNotEmpty()) hidden @endif>Aucune offre ne correspond pour le moment.</p>
 </main>
+@foreach ($offres as $o)
+    <div class="modal fade" id="offre-{{ $o->id }}" tabindex="-1" aria-labelledby="titre-{{ $o->id }}" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="badge societe mb-1">{{ $o->poste->departement->societe->nom }}</span>
+                        <h2 class="modal-title h5 fw-bold" id="titre-{{ $o->id }}">{{ $o->titre }}</h2>
+                        <div class="small text-secondary">{{ $o->poste->intitule }} · jusqu’au {{ $o->date_limite->format('d/m/Y') }}</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body" style="white-space: pre-line">{{ $o->description }}</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fermer</button>
+                    <a class="btn btn-primary" href="{{ route('offres.postuler', $o) }}">Postuler</a>
+                </div>
+            </div>
+        </div>
+    </div>
+@endforeach
 <footer class="text-center text-secondary small pb-4">© {{ date('Y') }} ND COMPANY</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     const texte = document.getElementById('texte'), societe = document.getElementById('societe');
     function filtrer() {
         let visibles = 0;
         document.querySelectorAll('.carte-offre').forEach(c => {
-            const ok = c.textContent.toLowerCase().includes(texte.value.trim().toLowerCase())
+            const ok = (c.textContent + ' ' + c.dataset.texte).toLowerCase().includes(texte.value.trim().toLowerCase())
                 && (!societe.value || c.dataset.societe === societe.value);
             c.hidden = !ok;
             if (ok) visibles++;
